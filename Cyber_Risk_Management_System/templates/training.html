@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Employee Awareness and Training</h2>
+<form method="post" class="panel">
+    <label>Employee name<input name="employee" required></label>
+    <label>Training topic<input name="topic" placeholder="e.g. Phishing awareness" required></label>
+    <label>Status<select name="status"><option>Not Started</option><option>In Progress</option><option>Completed</option></select></label>
+    <button type="submit">Save training record</button>
+</form>
+<table>
+<tr><th>Employee</th><th>Topic</th><th>Status</th><th>Date</th></tr>
+{% for r in records %}<tr><td>{{ r.employee }}</td><td>{{ r.topic }}</td><td>{{ r.status }}</td><td>{{ r.created_at }}</td></tr>
+{% else %}<tr><td colspan="4">No training records yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

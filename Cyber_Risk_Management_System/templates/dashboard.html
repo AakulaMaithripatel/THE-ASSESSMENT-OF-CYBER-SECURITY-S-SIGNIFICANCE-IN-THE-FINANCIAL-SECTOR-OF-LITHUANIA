@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<section class="cards">
+    <div class="card"><span>Total risks</span><strong>{{ total_risks }}</strong></div>
+    <div class="card"><span>High risks</span><strong>{{ high_risks }}</strong></div>
+    <div class="card"><span>Open threats</span><strong>{{ open_threats }}</strong></div>
+</section>
+<h3>Recent risk assessments</h3>
+<table>
+<tr><th>Risk</th><th>Asset</th><th>Type</th><th>Score</th><th>Level</th></tr>
+{% for r in risks %}
+<tr><td>{{ r.title }}</td><td>{{ r.asset }}</td><td>{{ r.threat_type }}</td><td>{{ r.risk_score }}</td><td><span class="tag {{ r.risk_level|lower }}">{{ r.risk_level }}</span></td></tr>
+{% else %}<tr><td colspan="5">No risk records yet. Add one under Risk Assessment.</td></tr>{% endfor %}
+</table>
+<h3>Recent threats</h3>
+<table>
+<tr><th>Threat</th><th>Source</th><th>Severity</th><th>Status</th></tr>
+{% for t in threats %}
+<tr><td>{{ t.title }}</td><td>{{ t.source }}</td><td>{{ t.severity }}</td><td>{{ t.status }}</td></tr>
+{% else %}<tr><td colspan="4">No threats recorded yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

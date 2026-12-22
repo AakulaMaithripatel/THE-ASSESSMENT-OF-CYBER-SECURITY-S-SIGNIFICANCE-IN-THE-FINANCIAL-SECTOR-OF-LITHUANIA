@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Compliance and Audit</h2>
+<form method="post" class="panel">
+    <label>Control name<input name="control_name" required></label>
+    <label>Standard or policy<input name="standard" placeholder="e.g. ISO 27001 / GDPR" required></label>
+    <label>Status<select name="status"><option>Compliant</option><option>Needs Review</option><option>Non-Compliant</option></select></label>
+    <label>Notes<textarea name="notes"></textarea></label>
+    <button type="submit">Save compliance record</button>
+</form>
+<table>
+<tr><th>Control</th><th>Standard</th><th>Status</th><th>Notes</th><th>Date</th></tr>
+{% for r in records %}<tr><td>{{ r.control_name }}</td><td>{{ r.standard_name }}</td><td>{{ r.status }}</td><td>{{ r.notes or '-' }}</td><td>{{ r.created_at }}</td></tr>
+{% else %}<tr><td colspan="5">No compliance records yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

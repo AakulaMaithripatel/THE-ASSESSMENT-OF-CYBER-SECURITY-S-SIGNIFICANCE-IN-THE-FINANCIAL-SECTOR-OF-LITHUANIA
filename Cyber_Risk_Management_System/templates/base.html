@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Risk Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Cyber Risk Management</h1>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('risks_page') }}">Risk Assessment</a>
+        <a href="{{ url_for('threats_page') }}">Threats</a>
+        <a href="{{ url_for('training_page') }}">Training</a>
+        <a href="{{ url_for('compliance_page') }}">Compliance</a>
+    </nav>
+</header>
+<main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer>Educational project prototype</footer>
+</body>
+</html>

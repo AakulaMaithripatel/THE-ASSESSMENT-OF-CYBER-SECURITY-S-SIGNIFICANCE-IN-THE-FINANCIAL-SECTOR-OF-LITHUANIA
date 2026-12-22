@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Threat Intelligence Records</h2>
+<form method="post" class="panel">
+    <label>Threat title<input name="title" required></label>
+    <label>Source<input name="source" placeholder="e.g. Internal security team"></label>
+    <label>Description<textarea name="description" required></textarea></label>
+    <label>Severity<select name="severity"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></label>
+    <button type="submit">Add threat</button>
+</form>
+<table>
+<tr><th>Title</th><th>Source</th><th>Description</th><th>Severity</th><th>Status</th><th>Action</th></tr>
+{% for t in threats %}
+<tr><td>{{ t.title }}</td><td>{{ t.source or '-' }}</td><td>{{ t.description }}</td><td>{{ t.severity }}</td><td>{{ t.status }}</td>
+<td>{% if t.status == 'Open' %}<form method="post" action="{{ url_for('close_threat', threat_id=t.id) }}"><button class="small" type="submit">Close</button></form>{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No threats added yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

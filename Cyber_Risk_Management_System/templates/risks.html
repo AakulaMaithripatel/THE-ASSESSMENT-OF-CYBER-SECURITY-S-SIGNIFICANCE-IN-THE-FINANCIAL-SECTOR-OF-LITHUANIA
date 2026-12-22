@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Risk Assessment</h2>
+<form method="post" class="panel">
+    <label>Risk title<input name="title" required></label>
+    <label>Asset or system<input name="asset" required></label>
+    <label>Threat type
+        <select name="threat_type">
+            <option>Phishing</option><option>Malware</option><option>Data breach</option>
+            <option>Unauthorized access</option><option>DDoS</option><option>Insider threat</option><option>Other</option>
+        </select>
+    </label>
+    <label>Likelihood (1–5)<input type="number" name="likelihood" min="1" max="5" value="3" required></label>
+    <label>Impact (1–5)<input type="number" name="impact" min="1" max="5" value="3" required></label>
+    <button type="submit">Assess and save risk</button>
+    <p class="hint">Score = likelihood × impact. 1–7 Low, 8–14 Medium, 15–25 High.</p>
+</form>
+<table>
+<tr><th>Title</th><th>Asset</th><th>Threat</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Level</th></tr>
+{% for r in risks %}
+<tr><td>{{ r.title }}</td><td>{{ r.asset }}</td><td>{{ r.threat_type }}</td><td>{{ r.likelihood }}</td><td>{{ r.impact }}</td><td>{{ r.risk_score }}</td><td>{{ r.risk_level }}</td></tr>
+{% else %}<tr><td colspan="7">No risks added yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}
